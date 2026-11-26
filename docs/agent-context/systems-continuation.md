@@ -299,3 +299,5 @@ The input fixture checks placement and live updates under denied host policy.
 
 View & HUD visibility labels are HUD & UI and Version watermark (no Show prefix);
 the three visibility switches now persist via the shared controls JSON.
+aarch64 Linux uses `mmio_linux_arm64.c` (`arm64_access.h`, same
+`mmio_device.h` policy as `mmio.c`); `crash_posix.c` captures its registers.

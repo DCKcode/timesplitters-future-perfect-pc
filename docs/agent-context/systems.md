@@ -958,7 +958,6 @@ Patch2310 adds an exclusive `loop_end_bytes` (zero=whole source) and
 or legacy lengths convert from encoded blocks to decoded frames; bad lengths
 retain the existing valid-start/full-tail fallback. Looping uses intro then
 [start,end); one-shots retain the whole source. Live bounds advance old guest
-time on model refresh, reset queued output, then normalize in the new region. Paused positions
-stay intact until resume; a running seek beyond the loop end resumes at start.
-`audio_buffer_regions.c` checks production-decoded PCM, fractional clocks/refusal,
+time on model refresh, reset queued output, then normalize in the new region. `audio_buffer_regions.c` checks production-decoded PCM, fractional clocks/refusal,
 tiny/multiple wraps, pause/live/rate/seek and unchanged source bytes.
+

@@ -129,3 +129,4 @@ Stage0241: [original extended product and ABI checks](guest-integer-product.md).
 RTL: [arithmetic/memory](guest-memory-ops.md), [strings](guest-stack-trace.md); [host policy](execution-host.md).
 
 2350: controls-options.md.
+2413: aarch64 selects `mmio_linux_arm64.c`; the x64 mmio test stays x86_64.

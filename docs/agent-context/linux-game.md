@@ -166,7 +166,10 @@ textures, gameplay patches and Xbox/Vulkan frontend compile directly.
 
 `src/native/main.c` is the same native entry point on Mac/Linux. `mmio_linux.c`
 maps Linux x64 ucontext registers to the bounded scalar MOV decoder in
-`x64_access.h`; unknown instructions/address mismatches fail closed. ARM64 and
+`x64_access.h`; `mmio_linux_arm64.c` does the same for aarch64 using
+`arm64_access.h`, matching `mmio.c`. Both reject faults outside the device
+windows before reading the faulting instruction, and unknown
+instructions/address mismatches fail closed. ARM64 and
 x64 adapters call one `mmio_device.h` policy for APU, CRTC acknowledgement and
 AC97 reset, using existing writable aliases without page protection changes.
 `tests/gameplay/native_mmio_linux.c` checks decoding and actual SIGSEGV recovery.
@@ -177,7 +180,8 @@ uses ucontext, process_vm_readv, OpenSSL and addr2line. Linux guest-memory reads
 may be denied by normal ptrace policy; per-region capture status records failure
 without elevation. Linux hang sampling has no live stack provider and focus is
 the last SDL observation, not an external desktop query. Linux ELF uses -no-pie
-for deterministic addr2line addresses; report metadata says linux-x64.
+for deterministic addr2line addresses; report metadata says linux-x64 or
+linux-arm64.
 
 `text_bitmap_linux.c` adapts Fontconfig/FreeType to the existing RHI bitmap
 callbacks. `settings_linux.c` supplies GTK settings/debug editing and the SDL
