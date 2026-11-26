@@ -228,3 +228,35 @@ not a performance guarantee. It resets only its disposable timing preference,
 checks the observed startup mode, and records child CPU seconds. Validation
 runs remain the default; `--performance` is separately labeled validation-off
 measurement. Keep personal preferences and the shared fixture unchanged.
+
+## aarch64 cross-build
+
+`tools/build/build-native-linux-arm64.py` builds the same title, HLE, input and
+Vulkan frontend for aarch64 on an x86_64 host. It compiles with clang and lld
+against Valve's Steam Runtime 4 arm64 SDK sysroot, so the binary links the
+runtime the game runs on; it needs clang, clang++, make, cmake and ninja on
+PATH, plus the Python requirements for `--generate`.
+
+```sh
+.venv-linux/bin/python tools/build/build-native-linux-arm64.py \
+  --game-dir '/path/to/game' --setup --generate
+```
+
+`--setup` downloads the pinned sysroot and the pinned aarch64 DXC, cross-builds
+the FFmpeg pinned in `config/build/ffmpeg-linux.json` into the sysroot, prepares
+the runtime, applies the patch stack and builds the symbol scanner. Later runs
+need only `--game-dir`. The DXC pin lives in `config/build/dxc-arm64.json`
+because the LunarG SDK is x86_64 only; that Arch Linux ARM repository keeps only
+its current package, so the pin stops downloading when the package is replaced.
+
+The build produces the game executable and `BUILD.json` only. It has no
+launcher and no package. The device needs `libdxcompiler.so` and the FFmpeg
+libraries on the dynamic search path, `python3` for the Online companion, and
+the `RECOMP_*` paths `src/native/main.c` requires; `vulkan_backend.cmake` also
+bakes the build host's DXC path into the ELF, which the runtime ignores when the
+library is found by name first.
+
+Measured scope: one run of level 2401 on a Snapdragon handheld with Turnip,
+60 fps with zero shader compile failures. No CI job builds this target, and no
+test covers the aarch64 fault adapter, the aarch64 crash registers or the
+cross-build script.

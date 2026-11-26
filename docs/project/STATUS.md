@@ -1,3 +1,21 @@
+Linux aarch64 bring-up (2026-11-25, branch linux-arm64): the same title, HLE,
+input and Vulkan frontend cross-built on x86_64 with clang against the Steam
+Runtime 4 arm64 sysroot. Fault recovery uses `mmio_linux_arm64.c`, which decodes
+with `arm64_access.h` and shares the `mmio_device.h` policy with `mmio.c`;
+`crash_posix.c` captures aarch64 registers.
+
+Measured on a Snapdragon handheld (Armada 44, kernel 7.2.6, Adreno 650, Mesa
+26.2.6 Turnip, Vulkan 1.3), level 2401 "Time to Split": 60 fps over a 20-second
+window (1200 presents), zero shader compile failures, 47 shaders cached. With
+captures off, frame pacing over 7020 frames measured mean 16.72 ms, p50 16.67,
+p99 17.02, 27 frames over 18.2 ms. Earlier with the 2024 community DXC
+(1.8.2403) the same build ran at 1-3 fps because every vertex program failed to
+compile and was retried each draw.
+
+Not run: CI for this target, any x86_64 rebuild against the renumbered patch,
+macOS, controller input beyond a Gaming Mode smoke test, a second level, save
+and reload, full campaign, and any hardware other than that one device.
+
 ## 2026-11-25 - Launcher color coordination (local)
 
 Uncommitted presentation change on feature/launcher-color-coordination, based on

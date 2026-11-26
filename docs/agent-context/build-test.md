@@ -1036,5 +1036,4 @@ Physics: [checks](build-test-details.md#guest-physical-state-regression).
 
 [RTL](guest-stack-trace.md), [host policy](execution-host.md), [context](context-execution.md).
 Mac omits2620/2625; Story uses production guards.
-
-[PR check names and advisory summary](release-speed.md#pr-feedback-scheduling).
+aarch64 Linux: `build-native-linux-arm64.py` cross-builds; game only, no CI job.

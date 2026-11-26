@@ -535,3 +535,9 @@ Git-indexed patch map after staging their final bytes.
 Template parity follow-up: additive0261 follows0260 and retains the canonical
 register alias optimization from9ee19013 in old runtime consumers. Historical
 subsets omit it with0260; complete migrations install it. See [batch/header contracts](compiler-batching.md).
+
+aarch64 DXC: the 2024 community build (1.8.2403) lowered a chained swizzle
+(`v0.xxxx.x`, emitted for every NV2A ARL) to `OpAccessChain` and then rejected
+its own SPIR-V as `Floor` with a mismatched operand type, so every vertex
+program failed to compile and was retried on each draw. The 2026 aarch64 build
+now pinned compiles it to SPIR-V byte-identical to the x86 SDK's DXC 1.9.2609.

@@ -164,3 +164,6 @@ Physics: [checks](build-test-details.md#guest-physical-state-regression).
 GPU asserts stay on; AO logs scene/pixel failures.
 
 Local-player tests: controls-options.md.
+aarch64 Linux: `build-native-linux-arm64.py` cross-builds against the pinned
+arm64 sysroot; game only, no launcher, no package, no CI job.
+[PR check names and advisory summary](release-speed.md#pr-feedback-scheduling).

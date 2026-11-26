@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "loaderSha256": "e41ec41bf34c1371c24f5d8e841465cdab8bd8ce415a41f1f05bcdf60201120b",
+  "loaderSha256": "d97f562cd638b5a268bb9128d7b498dace8e6044137875a1a13f903a6ff42b5f",
   "patches": [
     {
       "name": "0010-dsound-audio-timing.patch",
@@ -3797,6 +3797,14 @@
         "src/hle/hle_xmv_play.c",
         "src/input/CMakeLists.txt",
         "src/video/CMakeLists.txt"
+      ]
+    },
+    {
+      "name": "2413-linux-arm64-native-game.patch",
+      "path": "patches/platform/2413-linux-arm64-native-game.patch",
+      "sha256": "48a379bee5b6dcadd395c73544a68686b29b144fd3f57eea361124759655e8aa",
+      "targets": [
+        "titles/futureperfect/CMakeLists.txt"
       ]
     },
     {

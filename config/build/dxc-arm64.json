@@ -1,0 +1,14 @@
+{
+  "version": "1.10.2605.37-1.el10",
+  "urls": {
+    "libs": "https://mirror.freedif.org/ultramarine/terrael10/DirectXShaderCompiler-libs-0%3A1.10.2605.37-1.el10.aarch64.rpm",
+    "devel": "https://mirror.freedif.org/ultramarine/terrael10/DirectXShaderCompiler-devel-0%3A1.10.2605.37-1.el10.aarch64.rpm"
+  },
+  "sha256": {
+    "libs": "83015c28c09d288bb800e5b50e0323149637d54890e01252d07be50649a80256",
+    "devel": "199ce9678921b128f5bb970bf90ac3c0f221c86857d377585cbb3094046b2ee5"
+  },
+  "library": "usr/lib64/libdxcompiler.so",
+  "library_sha256": "0f8396e29763d24211a491e5d1a1caec5c64729f4e947d7b339c9a7e00e4ee11",
+  "provenance": "Ultramarine Terra el10 aarch64 packages of DXC 1.10.2605.37, built for glibc 2.38 so it loads in Steam Runtime 4. DXC 1.8.2403 rejects the title's chained swizzles; this build compiles them to the same SPIR-V as the x86 SDK's DXC 1.9.2609. The mirror replaces packages, so this pin needs bumping when the URL stops resolving."
+}
